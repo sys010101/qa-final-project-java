@@ -1,0 +1,25 @@
+TEST CASE: Verify GET /todos/1 returns HTTP 200 with valid title
+
+ARRANGE:
+  - Set baseUrl = "https://jsonplaceholder.typicode.com"
+  - Set endpoint = "/todos/1"
+  - Build HTTP GET request with header: Accept: application/json
+
+ACT:
+  - Execute HTTP GET to baseUrl + endpoint
+  - Capture HTTP response
+
+ASSERT:
+  - Assert response.statusCode == 200
+  - Assert response.body is not null
+  - Assert response.body contains key "title"
+  - Assert response.body["title"] is not empty
+  - Assert response.body["id"] == 1
+
+EXPECTED RESPONSE:
+{
+  "userId": 1,
+  "id": 1,
+  "title": "delectus aut autem",
+  "completed": false
+}
